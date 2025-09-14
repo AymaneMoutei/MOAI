@@ -187,4 +187,8 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+import { isUsingDatabase } from './db';
+import { DatabaseStorage } from './storage-db';
+
+// Use database storage if DATABASE_URL is configured, otherwise use in-memory storage
+export const storage: IStorage = isUsingDatabase ? new DatabaseStorage() : new MemStorage();
